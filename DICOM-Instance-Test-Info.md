@@ -12,7 +12,12 @@
 ## Test Search For Studies
 ### Query By `StudyDate (0008, 0020)`
 - StudyDate=19990101-19991231
-  - Except 2 matches
+  - Expect 2 matches
 - StudyDate=20220101-20221231
-  - Except 0 match
+  - Expect 0 match
 
+### Query By `PatientName (0010, 0010)` & `StudyDate (0008, 0020)`
+- PatientName=TCGA\*&StudyDate=20100101-20101231
+  - Expect 0 match
+- PatientName=TCGA\*&StudyDate=19990101-19991231
+  - Expect 2 matches
