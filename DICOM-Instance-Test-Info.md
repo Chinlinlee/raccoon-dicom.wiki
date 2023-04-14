@@ -20,4 +20,4 @@
 - PatientName=TCGA\*&StudyDate=20100101-20101231
   - Expect 0 match
 - PatientName=TCGA\*&StudyDate=19990101-19991231
-  - Expect 2 matches
+  - Expect 1 matches
