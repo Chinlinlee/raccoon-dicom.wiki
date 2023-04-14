@@ -20,4 +20,10 @@
 - PatientName=TCGA\*&StudyDate=20100101-20101231
   - Expect 0 match
 - PatientName=TCGA\*&StudyDate=19990101-19991231
-  - Expect 1 matches
+  - Expect 1 match
+
+### Query By `PatientName (0010, 0010)` & `PatientBirthDate (0010, 0030)`
+- PatientName=ChestXR\*&PatientBirthDate=19590101
+  - Expect 0 match
+- PatientName=ChestXR\*&PatientBirthDate=19601218
+  - Expect 1 match
