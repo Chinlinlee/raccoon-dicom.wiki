@@ -15,6 +15,9 @@
   - Expect 2 matches
 - StudyDate=20220101-20221231
   - Expect 0 match
+### Query By `PatientID (0010, 0020)` (170)
+- PatientID=TCGA-G4-6304
+  - Expect 1 match
 
 ### Query By `PatientName (0010, 0010)` & `StudyDate (0008, 0020)`
 - PatientName=TCGA\*&StudyDate=20100101-20101231
@@ -26,4 +29,29 @@
 - PatientName=ChestXR\*&PatientBirthDate=19590101
   - Expect 0 match
 - PatientName=ChestXR\*&PatientBirthDate=19601218
+  - Expect 1 match
+
+### Query By `PatientID (0010, 0020)` & `AccessionNumber (0008, 0050)`
+- PatientID=C3N-00953&AccessionNumber=4444
+  - Expect 0 match
+- PatientID=C3N-00953&AccessionNumber=2794663908550664
+
+## Test Search For Series
+### 150
+- Use StudyInstanceUID from [Query By `PatientID (0010, 0020)` & `AccessionNumber (0008, 0050)`](https://github.com/Chinlinlee/raccoon-dicom/wiki/DICOM-Instance-Test-Info/_edit#query-by-patientid-0010-0020--accessionnumber-0008-0050) to search
+  - Expect 3 series
+### 180
+- Use StudyInstanceUID from [170](https://github.com/Chinlinlee/raccoon-dicom/wiki/DICOM-Instance-Test-Info/_edit#query-by-patientid-0010-0020-170) to search
+  - Expect 3 series
+
+## Test Search For Instances
+- Use response's SOPInstanceUIDs from [150](https://github.com/Chinlinlee/raccoon-dicom/wiki/DICOM-Instance-Test-Info/_edit#150)
+  - Expect 1 image, 5 images, and 5 images in 3 series, respectively
+
+## Test 204
+- Query any value not present in the database
+  - Expect 204 status
+
+## Test limit
+- Query limit=1 in study level
   - Expect 1 match
