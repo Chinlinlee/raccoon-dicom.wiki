@@ -48,10 +48,6 @@
 - Use response's SOPInstanceUIDs from [150](https://github.com/Chinlinlee/raccoon-dicom/wiki/DICOM-Instance-Test-Info#150)
   - Expect 1 image, 5 images, and 5 images in 3 series, respectively
 
-## Test 204
-- Query any value not present in the database
-  - Expect 204 status
-
 ## Test limit
 - Query limit=1 in study level
   - Expect 1 match
