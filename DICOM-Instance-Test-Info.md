@@ -11,9 +11,11 @@
 
 ## Test Search For Studies
 ### Query By `StudyDate (0008, 0020)`
-- **Step 100**: StudyDate=19990101-19991231
+#### Step 100
+- StudyDate=19990101-19991231
   - Expect 2 matches
-- **Step 110**: StudyDate=20220101-20221231
+#### Step 110
+- StudyDate=20220101-20221231
   - Expect 0 match
 ### Step 170: Query By `PatientID (0010, 0020)`
 - PatientID=TCGA-G4-6304
