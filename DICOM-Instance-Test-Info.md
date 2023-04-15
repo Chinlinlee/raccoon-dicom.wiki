@@ -45,7 +45,8 @@
   - Expect 3 series
 
 ## Test Search For Instances
-- **Step 160**: Use response's SeriesInstanceUIDs from [150](https://github.com/Chinlinlee/raccoon-dicom/wiki/DICOM-Instance-Test-Info#150)
+### Step 160
+- Use response's SeriesInstanceUIDs from [150](https://github.com/Chinlinlee/raccoon-dicom/wiki/DICOM-Instance-Test-Info#150)
   - Expect 1 image, 5 images, and 5 images in 3 series, respectively
 
 ## Test limit
