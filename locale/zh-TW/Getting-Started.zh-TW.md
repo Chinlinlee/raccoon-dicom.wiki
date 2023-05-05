@@ -169,4 +169,26 @@ sudo docker compose up
     ```
 
 ## Test
-- 下載來自
+### 上傳影像 (STOW-RS)
+- 以下將使用來自 `test/dicomFiles/jpeg2000/example-jpeg-2000.dcm` 的檔案做上傳測試
+- 使用 curl 進行上傳
+```powershell
+curl --location --request POST "http://localhost:8081/dicom-web/studies" ^
+--header "Accept: application/dicom+json" ^
+--header "Content-Type: multipart/related; type=\"application/dicom\"" ^
+--form "file=@example-jpeg-2000.dcm; type=application/dicom"
+```
+- 出現以下訊息則代表成功
+```json
+{"00081190":{"vr":"UT","Value":["http://localhost:8081/dicom-web/studies/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560373543"]},"00081198":{"vr":"SQ","Value":[]},"00081199":{"vr":"SQ","Value":[{"00081150":{"vr":"UI","Value":["1.2.840.10008.5.1.4.1.1.77.1.6"]},"00081155":{"vr":"UI","Value":["1.3.6.1.4.1.5962.99.1.3002151337.1017604488.1540600476073.6.0"]},"00081190":{"vr":"UT","Value":["http://localhost:8081/dicom-web/studies/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560373543/series/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560606509.3/instances/1.3.6.1.4.1.5962.99.1.3002151337.1017604488.1540600476073.6.0"]}}]}}
+```
+
+### 獲取影像資訊 (QIDO-RS)
+- 開啟瀏覽器 or Postman
+- 造訪 http://localhost:8082/dicom-web/studies 以取得 DICOM Json
+
+
+### 調閱影像-Frame (WADO-RS)
+- 開啟瀏覽器 or Postman
+- 造訪 http://localhost:8081/dicom-web/studies/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560373543/series/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560606509.3/instances/1.3.6.1.4.1.5962.99.1.3002151337.1017604488.1540600476073.6.0/frames/1/rendered
+- 您也可以測試 imagemagick 是否正常：造訪 http://localhost:8082/dicom-web/studies/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560373543/series/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560606509.3/instances/1.3.6.1.4.1.5962.99.1.3002151337.1017604488.1540600476073.6.0/frames/1/rendered?iccprofile=rommrgb 確認顏色是否變更
