@@ -160,3 +160,117 @@ db.createUser({
 - 點擊 Next
 
 ![image](https://user-images.githubusercontent.com/49154622/236502154-5ab37b11-df09-4d74-81ac-214184af0ce0.png)
+
+- 點擊 Install
+
+![image](https://user-images.githubusercontent.com/49154622/236502936-e57bf08b-7d76-49b2-a9ae-987653429f07.png)
+
+- 點擊 Next ， 並把 View Index.html 取消，最後 Finish，安裝完成！
+
+![image](https://user-images.githubusercontent.com/49154622/236502971-09bbffd9-b83c-42d5-b476-a5c8689764b2.png)
+![image](https://user-images.githubusercontent.com/49154622/236502991-c1bec239-b8a0-4668-adc8-9ee29caf8045.png)
+
+#### 測試是否安裝完成
+開啟 cmd (命令提示字元)，並輸入 magick -version ， 出現以下訊息就代表安裝成功囉！
+
+![image](https://user-images.githubusercontent.com/49154622/236503048-9944480f-39ee-4986-ae94-86725de5c8a4.png)
+
+## 設定 Raccoon
+以上所需的軟體已經完畢了，您可以開始進行設定 Raccoon 的步驟啦！
+⚠️注意！進行以下步驟前，請先進到 Raccoon 的專案目錄
+
+### 安裝依賴
+開啟 cmd (命令提示字元) 進到 Raccoon 專案目錄並執行以下指令
+```bash
+npm i --only=production
+```
+
+> **Note**
+> --only=production 代表只安裝 package.json 內 dependencies 區塊的依賴
+
+### 設定 .env 檔案
+- 複製根目錄的 .env.template ，貼上並更名為 .env
+
+![image](https://user-images.githubusercontent.com/49154622/236503587-74797412-4dd9-412f-a685-24a7cb4aed97.png)
+
+- 更改 .env 內的內容
+```text
+# MongoDB
+MONGODB_NAME="raccoon-dicom"
+MONGODB_HOSTS=["mongodb"]
+MONGODB_PORTS=[27017]
+MONGODB_USER="root"
+MONGODB_PASSWORD="root"
+MONGODB_AUTH_SOURCE="admin"
+MONGODB_OPTIONS=""
+MONGODB_IS_SHARDING_MODE=false
+
+# Server
+SERVER_PORT=8081
+SERVER_SESSION_SECRET_KEY="secret-key"
+
+# DICOM Web
+DICOM_STORE_ROOTPATH="/dicomFiles"
+DICOMWEB_HOST="{host}"
+DICOMWEB_PORT=8081
+DICOMWEB_API="dicom-web"
+
+# DICOM DIMSE
+ENABLE_DIMSE=true
+DCM4CHE_QRSCP_COMMAND=`[
+    "-b",
+    "DCMQRSCP@127.0.0.1:11112",
+    "--dicomdir",
+    "{project}/config/DICOMDIR",
+    "--ae-config",
+    "{project}/config/ae.properties",
+    "--all-storage",
+    "--filepath",
+    "DICOM/{0020000D,hash}/{0020000E,hash}/{00080018,hash}.dcm",
+    "--raccoon",
+    "{project}/config/raccoon-dimse-app.example.json"
+]`
+
+# FHIR
+SYCN_TO_FHIR_SERVER=false
+FHIRSERVER_BASE_URL="http://localhost:8088/fhir"
+```
+
+## 部屬 Raccoon
+- 開啟 cmd (命令提示字元) 進到 Raccoon 專案目錄並執行以下指令
+```
+node server.js
+```
+執行後看到以下訊息就代表架設成功囉！
+[TODO:加入啟動訊息圖]()
+
+## 測試 Raccoon
+### 上傳影像 (STOW-RS)
+- 以下將使用來自 `test/dicomFiles/jpeg2000/example-jpeg-2000.dcm` 的檔案做上傳測試
+- 使用 curl 進行上傳
+```powershell
+curl --location --request POST "http://localhost:8081/dicom-web/studies" ^
+--header "Accept: application/dicom+json" ^
+--header "Content-Type: multipart/related; type=\"application/dicom\"" ^
+--form "file=@example-jpeg-2000.dcm; type=application/dicom"
+```
+- 出現以下訊息則代表成功
+```json
+{"00081190":{"vr":"UT","Value":["http://localhost:8081/dicom-web/studies/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560373543"]},"00081198":{"vr":"SQ","Value":[]},"00081199":{"vr":"SQ","Value":[{"00081150":{"vr":"UI","Value":["1.2.840.10008.5.1.4.1.1.77.1.6"]},"00081155":{"vr":"UI","Value":["1.3.6.1.4.1.5962.99.1.3002151337.1017604488.1540600476073.6.0"]},"00081190":{"vr":"UT","Value":["http://localhost:8081/dicom-web/studies/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560373543/series/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560606509.3/instances/1.3.6.1.4.1.5962.99.1.3002151337.1017604488.1540600476073.6.0"]}}]}}
+```
+
+### 獲取影像資訊 (QIDO-RS)
+- 開啟瀏覽器 or Postman
+- 造訪 http://localhost:8082/dicom-web/studies 以取得 DICOM Json
+
+
+### 調閱影像-Frame (WADO-RS)
+- 開啟瀏覽器 or Postman
+- 造訪 http://localhost:8081/dicom-web/studies/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560373543/series/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560606509.3/instances/1.3.6.1.4.1.5962.99.1.3002151337.1017604488.1540600476073.6.0/frames/1/rendered
+
+![image](https://user-images.githubusercontent.com/49154622/236471229-5ea2fad0-3781-4075-a755-66712d9ef44f.png)
+
+- 您也可以測試 imagemagick 是否正常：造訪 http://localhost:8082/dicom-web/studies/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560373543/series/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560606509.3/instances/1.3.6.1.4.1.5962.99.1.3002151337.1017604488.1540600476073.6.0/frames/1/rendered?iccprofile=rommrgb 確認顏色是否變更
+
+![image](https://user-images.githubusercontent.com/49154622/236471143-9af313c4-e6ca-42c8-a5e7-6a5de66e2005.png)
+
