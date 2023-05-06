@@ -4,6 +4,6 @@ Raccoon-DICOM 是使用 no-SQL 資料庫實作的醫學影像儲存系統([DICOM
 
 請參閱以下的資訊以開始使用 Raccoon-DICOM:
 
-Getting Started: Installation, Deploy using Docker, and local deployment (🚧WIP)
-[DICOM Instance Test Info](https://github.com/Chinlinlee/raccoon-dicom/wiki/DICOM-Instance-Test-Info): explain the test workflow of raccoon-dicom
-Data schema: Raccoon-DICOM's schema design with Mongoose (🚧WIP)
+- [讓我們開始吧！](https://github.com/Chinlinlee/raccoon-dicom/wiki/Getting-Started.zh-TW): 包含安裝、使用 Docker 部屬以及本地部屬
+- [DICOM Instance Test Info](https://github.com/Chinlinlee/raccoon-dicom/wiki/DICOM-Instance-Test-Info): explain the test workflow of raccoon-dicom
+- Data schema: Raccoon-DICOM's schema design with Mongoose (🚧WIP)
