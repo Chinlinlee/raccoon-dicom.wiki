@@ -7,7 +7,7 @@ git clone https://github.com/Chinlinlee/raccoon-dicom.git
 ```
 
 ### Download ZIP
-![image](https://user-images.githubusercontent.com/49154622/236482211-a976d3a6-443e-4bc8-8934-80ec21aa0d14.png)
+![image](https://user-images.githubusercontent.com/49154622/236674835-6f2f3c09-6892-49cd-8939-0dfbfd747094.png)
 
 > ⚠️ Please unzip by yourself
 
@@ -51,7 +51,7 @@ The following is a list of requirements, we will install each software next.
 
 ![image](https://user-images.githubusercontent.com/49154622/236484658-e44012a3-483f-433b-8be3-6615a36c044e.png)
 
-#### Verify Node.js has installed successfully
+#### Verify Node.js has been installed successfully
 Open cmd and type `node -v`.
 If present v16.20.0, congratulations install successfully.
 
@@ -232,9 +232,9 @@ npm i --only=production
 > --only=production means only install dependencies in the `dependencies` block of package.json file
 
 ### Configure dotenv `.env` file
-- Copy `.env.template` in the project root and rename to `.env`
+- Copy `.env.template` in the project root and rename it to `.env`
 
-![image](https://user-images.githubusercontent.com/49154622/236503587-74797412-4dd9-412f-a685-24a7cb4aed97.png)
+![image](https://user-images.githubusercontent.com/49154622/236674914-fe62c2eb-d176-4606-967d-c3439a7c7b00.png)
 
 - Modify `.env`
 ```text
