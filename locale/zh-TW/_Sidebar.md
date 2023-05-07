@@ -5,9 +5,9 @@
 
 ## 基礎
 - **[🏠 首頁](https://github.com/Chinlinlee/raccoon-dicom/wiki/Home.zh-TW)**
-- **[🚀 讓我們開始吧！](https://github.com/Chinlinlee/raccoon-dicom/wiki/Getting-Started.zh-TW)**
-- **[👨‍💻 從 0 開始部屬 Raccoon](https://github.com/Chinlinlee/raccoon-dicom/wiki/From-zero-to-deploy.zh-TW)**
+- **[🔧 安裝手冊](https://github.com/Chinlinlee/raccoon-dicom/wiki/Installation.zh-TW)**
+- **[👨‍💻 從 0 開始部屬 Raccoon - Windows](https://github.com/Chinlinlee/raccoon-dicom/wiki/From-zero-to-deploy.zh-TW)**
 
 
 ## 開發人員
-- **[🧪 測試功能相關內容](https://github.com/Chinlinlee/raccoon-dicom/wiki/DICOM-Instance-Test-Info)**
+- **[🧪 測試流程](https://github.com/Chinlinlee/raccoon-dicom/wiki/DICOM-Instance-Test-Info)**

@@ -1,4 +1,4 @@
-# 從 0 開始部屬 Raccoon
+# 從 0 開始部屬 Raccoon - Windows
 ## 下載 Raccoon
 - 進到 [Raccoon-DICOM](https://github.com/Chinlinlee/raccoon-dicom) 的 GitHub
 ### Use git

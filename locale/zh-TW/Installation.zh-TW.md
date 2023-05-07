@@ -1,5 +1,5 @@
-# 讓我們開始吧！
-如果您是新手，請參閱[從 0 開始部屬 Raccoon](From-zero-to-deploy.zh-TW)
+# 安裝手冊
+如果您是新手，請參閱[從 0 開始部屬 Raccoon - Windows](From-zero-to-deploy.zh-TW)
 ## 環境所需
 - node.js >= 16
 - Java JDK >= 11

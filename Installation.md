@@ -1,4 +1,4 @@
-# Getting Started
+# Installation
 ## Environment Requirements
 - Before starting Raccoon, MongoDB, imagemagick, node.js, and JAVA JDK must be installed.
 - node.js >= 16
