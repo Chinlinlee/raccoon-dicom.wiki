@@ -11,6 +11,12 @@
 > Windows，請複製 opencv_java.dll
 > Linux，請複製 libclib_jiio.so 以及 libopencv_java.so
 
+## 安裝 Node.js 套件
+- ⚠️ 請先進到 Raccoon-DICOM 專案目錄
+```bash
+npm install
+```
+
 ## 設定
 ### dotenv `.env`
 - 您可以在專案根目錄找到 .env 檔案進行設定，並請您務必在實際環境使用較安全的設定

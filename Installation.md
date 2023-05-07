@@ -6,6 +6,12 @@
 - [imagemagick](https://imagemagick.org/script/download.php)
 - MongoDB >= 4.4
 
+## Install Node.js Packages
+- ⚠️ Please enter Raccoon-DICOM project folder first
+```bash
+npm install
+```
+
 ## Configuration
 ### dotenv `.env`
 - The `.env` file at project root.
