@@ -181,6 +181,44 @@ Open cmd (command prompt) and enter "magick -version". If you see the following 
 
 ![image](https://user-images.githubusercontent.com/49154622/236503048-9944480f-39ee-4986-ae94-86725de5c8a4.png)
 
+### Install JAVA JDK
+- Go to https://adoptium.net/temurin/releases/
+- Select Operating System: Windows
+- Architecture: x64
+- Package Type: JDK
+- Version: 11
+- Click to download
+
+![image](https://user-images.githubusercontent.com/49154622/236673675-1d43e668-c5c0-4fbd-b047-97e2ecab7825.png)
+
+- Open `OpenJDK11U-jdk_x64_windows_hotspot_11.0.19_7` that you downloaded one
+
+![image](https://user-images.githubusercontent.com/49154622/236673749-35fcc2fb-c5d9-4437-8b95-d99c905eda70.png)
+
+- Click Next
+
+![image](https://user-images.githubusercontent.com/49154622/236674515-f4439ea8-32d2-46d8-9ef3-6290d91eae91.png)
+
+- Select install destination and click Next
+
+![image](https://user-images.githubusercontent.com/49154622/236674541-ecbbd581-6b33-4304-9f82-8b815df3f493.png)
+
+- Click Install
+
+![image](https://user-images.githubusercontent.com/49154622/236674557-e9f8b8e6-c8d4-4528-b7a7-86024e96d8aa.png)
+
+- Completed!
+
+![image](https://user-images.githubusercontent.com/49154622/236674566-639c8b4e-f132-45c1-827a-fbac5cdf16d1.png)
+
+> ⚠️Please reboot after installation
+
+#### Verify JAVA is installed successfully
+- Open the command prompt and enter `javac --version`
+- If present version info on cmd, congrats!
+
+![image](https://user-images.githubusercontent.com/49154622/236674166-2e96a631-077b-4f6f-b265-dab2d527a412.png)
+
 ## Raccoon-DICOM Installation
 The required software has been installed, and you can now proceed with setting up Raccoon!
 ⚠️ Note: Before the following steps, please navigate to the Raccoon project directory.
