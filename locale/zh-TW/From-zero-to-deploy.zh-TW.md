@@ -176,6 +176,43 @@ db.createUser({
 
 ![image](https://user-images.githubusercontent.com/49154622/236503048-9944480f-39ee-4986-ae94-86725de5c8a4.png)
 
+### 安裝 JAVA JDK
+- 進入 https://adoptium.net/temurin/releases/
+- 選擇 Operating System: Windows
+- Architecture: x64
+- Package Type: JDK
+- Version: 11
+- 點擊下載
+
+![image](https://user-images.githubusercontent.com/49154622/236673675-1d43e668-c5c0-4fbd-b047-97e2ecab7825.png)
+
+- 打開下載的 `OpenJDK11U-jdk_x64_windows_hotspot_11.0.19_7`
+
+![image](https://user-images.githubusercontent.com/49154622/236673749-35fcc2fb-c5d9-4437-8b95-d99c905eda70.png)
+
+- 點擊下一步
+
+![image](https://user-images.githubusercontent.com/49154622/236673980-8962ab95-730a-4c40-9515-863b2ca4f658.png)
+
+- 選擇安裝目錄並點擊下一步
+
+![image](https://user-images.githubusercontent.com/49154622/236674005-a3c0709f-d003-460e-bcc6-c0c91dafb30c.png)
+
+- 點擊安裝
+
+![image](https://user-images.githubusercontent.com/49154622/236674021-a18032da-e8d5-42e2-b0e2-451a0128e7da.png)
+
+- 完成！
+
+![image](https://user-images.githubusercontent.com/49154622/236674041-972c0bd1-ee2a-4d97-bc21-49e6965d186f.png)
+
+> ⚠️完成後請先重新啟動
+
+#### 測試 JAVA 是否完成安裝
+- 打開 cmd 並輸入 `javac --version`，出現版本訊息就代表成功囉！
+
+![image](https://user-images.githubusercontent.com/49154622/236674166-2e96a631-077b-4f6f-b265-dab2d527a412.png)
+
 ## 設定 Raccoon
 以上所需的軟體已經完畢了，您可以開始進行設定 Raccoon 的步驟啦！
 ⚠️注意！進行以下步驟前，請先進到 Raccoon 的專案目錄
