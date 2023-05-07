@@ -1,9 +1,9 @@
 # 從 0 開始部屬 Raccoon - Windows
-## 下載 Raccoon
+## 下載 Raccoon-DICOM
 - 進到 [Raccoon-DICOM](https://github.com/Chinlinlee/raccoon-dicom) 的 GitHub
 ### Use git
 ```bash
-git clone https://github.com/cylab-tw/raccoon.git
+git clone https://github.com/Chinlinlee/raccoon-dicom.git
 ```
 ### Download ZIP
 ![image](https://user-images.githubusercontent.com/49154622/236482211-a976d3a6-443e-4bc8-8934-80ec21aa0d14.png)
@@ -12,10 +12,11 @@ git clone https://github.com/cylab-tw/raccoon.git
 
 ## 安裝所需軟體
 ### 環境所需
-以下是 Raccoon 列出的需求軟體，接下來會一項一項進行安裝。
+以下是 Raccoon-DICOM 列出的需求軟體，接下來會一項一項進行安裝。
 - [Node.js](https://nodejs.org/zh-tw/download) >= 16
 - [Mongodb](https://www.mongodb.com/try/download/community) >= 4
 - [Imagemagick](https://imagemagick.org/script/download.php)
+- [OpenJDK]()
 
 ### 安裝 Node.js 16
 - [點此下載 Node.js 16 版本安裝檔](https://nodejs.org/download/release/v16.20.0/node-v16.20.0-x64.msi)
@@ -118,7 +119,7 @@ use admin;
 > **Warning**
 > ⚠️請自行更改成安全的帳號以及密碼！
 
-```bash
+```js
 db.createUser({
     user : "root",
     pwd : "root" ,
@@ -236,7 +237,7 @@ SYCN_TO_FHIR_SERVER=false
 FHIRSERVER_BASE_URL="http://localhost:8088/fhir"
 ```
 
-## 部屬 Raccoon
+## 部屬 Raccoon-DICOM
 - 開啟 cmd (命令提示字元) 進到 Raccoon 專案目錄並執行以下指令
 ```
 node server.js
@@ -244,7 +245,7 @@ node server.js
 執行後看到以下訊息就代表架設成功囉！
 [TODO:加入啟動訊息圖]()
 
-## 測試 Raccoon
+## 測試 Raccoon-DICOM
 ### 上傳影像 (STOW-RS)
 - 以下將使用來自 `test/dicomFiles/jpeg2000/example-jpeg-2000.dcm` 的檔案做上傳測試
 - 使用 curl 進行上傳
@@ -261,7 +262,7 @@ curl --location --request POST "http://localhost:8081/dicom-web/studies" ^
 
 ### 獲取影像資訊 (QIDO-RS)
 - 開啟瀏覽器 or Postman
-- 造訪 http://localhost:8082/dicom-web/studies 以取得 DICOM Json
+- 造訪 http://localhost:8081/dicom-web/studies 以取得 DICOM Json
 
 
 ### 調閱影像-Frame (WADO-RS)
