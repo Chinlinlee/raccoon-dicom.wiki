@@ -1,4 +1,4 @@
-# Step by Step guideline of installing - Windows
+# Step by Step guide to installing - Windows
 
 ## Download Raccoon
 ### Use git
@@ -6,7 +6,7 @@
 git clone https://github.com/Chinlinlee/raccoon-dicom.git
 ```
 
-### Download ZIP
+### Alternative, Download ZIP
 ![image](https://user-images.githubusercontent.com/49154622/236674835-6f2f3c09-6892-49cd-8939-0dfbfd747094.png)
 
 > ⚠️ Please unzip by yourself
