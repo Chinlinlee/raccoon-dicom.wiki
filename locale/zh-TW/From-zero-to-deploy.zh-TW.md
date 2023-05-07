@@ -5,7 +5,7 @@
 ```bash
 git clone https://github.com/Chinlinlee/raccoon-dicom.git
 ```
-### Download ZIP
+### 或者 Download ZIP
 ![image](https://user-images.githubusercontent.com/49154622/236482211-a976d3a6-443e-4bc8-8934-80ec21aa0d14.png)
 
 > ⚠️請自行做解壓縮的動作喔！
