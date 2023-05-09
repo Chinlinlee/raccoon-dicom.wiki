@@ -20,29 +20,14 @@ git clone https://github.com/Chinlinlee/raccoon-dicom.git
 
 ### 安裝 Node.js 16
 - [點此下載 Node.js 16 版本安裝檔](https://nodejs.org/download/release/v16.20.0/node-v16.20.0-x64.msi)
-- 打開下載的 `node-v16.20.0-x64.msi`
+- 打開下載的 `node-v16.20.0-x64.msi` 進行安裝
 
 ![image](https://user-images.githubusercontent.com/49154622/236499884-fa642d85-52da-400e-96a9-2ef9eb182a27.png)
 
-- 點擊 Next
-
-![image](https://user-images.githubusercontent.com/49154622/236484013-15e9cdba-e8e7-47b3-bd0f-e63982a4047c.png)
-
-- 勾選 `I accept the terms in the License Agreement` 並點擊 Next
-
-![image](https://user-images.githubusercontent.com/49154622/236484068-7892b762-e8cb-4102-b462-6cbc605457a9.png)
 
 - **選擇安裝目錄**並點擊 Next
 
 ![image](https://user-images.githubusercontent.com/49154622/236484132-ac3eac5e-1a7b-4e21-9723-b4ee4219318b.png)
-
-- 點擊 Next
-
-![image](https://user-images.githubusercontent.com/49154622/236484210-56599c0f-4928-4e8c-8645-ace6dc83bce8.png)
-
-- 點擊 Next
-
-![image](https://user-images.githubusercontent.com/49154622/236484429-57f22f37-eacd-4e94-a5b7-390cb89eec42.png)
 
 - 點擊 Install
 
@@ -60,17 +45,9 @@ git clone https://github.com/Chinlinlee/raccoon-dicom.git
 
 ![image](https://user-images.githubusercontent.com/49154622/236500530-0a54eb24-d129-4f23-a061-4cb39ef01b11.png)
 
-- 打開下載的 `mongodb-windows-x86_64-4.4.21-signed.msi`
+- 打開下載的 `mongodb-windows-x86_64-4.4.21-signed.msi` 進行安裝
 
 ![image](https://user-images.githubusercontent.com/49154622/236500743-67feca07-f8e8-40c2-92ed-02b59cef7cb1.png)
-
-- 點Next
-
-![image](https://user-images.githubusercontent.com/49154622/236500844-12fe61a7-4895-48c8-9739-f36418de61b3.png)
-
-- 將 `I accept the terms in the License Agreement` 打勾
-
-![image](https://user-images.githubusercontent.com/49154622/236500904-fc0b1dda-6b59-4ba7-8551-37cda69e0b2b.png)
 
 - 選擇 Complete
 
@@ -138,29 +115,13 @@ db.createUser({
 
 ![image](https://user-images.githubusercontent.com/49154622/236501885-394fcb02-20f2-424d-afd5-1230667a823d.png)
 
-- 開啟下載的 `ImageMagick-7.1.0-27-Q16-HDRI-x64-dll`
+- 開啟下載的 `ImageMagick-7.1.0-27-Q16-HDRI-x64-dll` 進行安裝
 
 ![image](https://user-images.githubusercontent.com/49154622/236501961-84e2b3ae-8c1b-44d1-aaa9-1b14c7530236.png)
-
-- 選擇 `I accept the agreement` 並點擊 Next
-
-![image](https://user-images.githubusercontent.com/49154622/236502012-bbb7916e-b9ee-4185-9720-ae6fb354becb.png)
-
-- 點擊 Next
-
-![image](https://user-images.githubusercontent.com/49154622/236502042-b413630d-3413-4dca-a59a-cf5e5e016a2b.png)
 
 - 選擇安裝目錄，並點擊 Next
 
 ![image](https://user-images.githubusercontent.com/49154622/236502088-65574950-384f-4a7b-af52-d10823ec1605.png)
-
-- 點擊 Next
-
-![image](https://user-images.githubusercontent.com/49154622/236502117-84287ca5-e54d-4d54-b3c5-20471ab3f31c.png)
-
-- 點擊 Next
-
-![image](https://user-images.githubusercontent.com/49154622/236502154-5ab37b11-df09-4d74-81ac-214184af0ce0.png)
 
 - 點擊 Install
 
@@ -189,10 +150,6 @@ db.createUser({
 - 打開下載的 `OpenJDK11U-jdk_x64_windows_hotspot_11.0.19_7`
 
 ![image](https://user-images.githubusercontent.com/49154622/236673749-35fcc2fb-c5d9-4437-8b95-d99c905eda70.png)
-
-- 點擊下一步
-
-![image](https://user-images.githubusercontent.com/49154622/236673980-8962ab95-730a-4c40-9515-863b2ca4f658.png)
 
 - 選擇安裝目錄並點擊下一步
 

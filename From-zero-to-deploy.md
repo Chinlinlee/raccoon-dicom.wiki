@@ -27,25 +27,9 @@ The following is a list of requirements, we will install each software next.
 
 ![image](https://user-images.githubusercontent.com/49154622/236499884-fa642d85-52da-400e-96a9-2ef9eb182a27.png)
 
-- Click Next
-
-![image](https://user-images.githubusercontent.com/49154622/236484013-15e9cdba-e8e7-47b3-bd0f-e63982a4047c.png)
-
-- Check `I accept the terms in the License Agreement` and click Next
-
-![image](https://user-images.githubusercontent.com/49154622/236484068-7892b762-e8cb-4102-b462-6cbc605457a9.png)
-
 - **Select Install Destination** and click Next
 
 ![image](https://user-images.githubusercontent.com/49154622/236484132-ac3eac5e-1a7b-4e21-9723-b4ee4219318b.png)
-
-- Click Next
-
-![image](https://user-images.githubusercontent.com/49154622/236484210-56599c0f-4928-4e8c-8645-ace6dc83bce8.png)
-
-- Click Next
-
-![image](https://user-images.githubusercontent.com/49154622/236484429-57f22f37-eacd-4e94-a5b7-390cb89eec42.png)
 
 - Click Install
 
@@ -66,14 +50,6 @@ If present v16.20.0, congratulations install successfully.
 - Open `mongodb-windows-x86_64-4.4.21-signed.msi` that you downloaded
 
 ![image](https://user-images.githubusercontent.com/49154622/236500743-67feca07-f8e8-40c2-92ed-02b59cef7cb1.png)
-
-- Click Next
-
-![image](https://user-images.githubusercontent.com/49154622/236500844-12fe61a7-4895-48c8-9739-f36418de61b3.png)
-
-- Check `I accept the terms in the License Agreement`
-
-![image](https://user-images.githubusercontent.com/49154622/236500904-fc0b1dda-6b59-4ba7-8551-37cda69e0b2b.png)
 
 - Select Complete
 
@@ -147,25 +123,9 @@ db.createUser({
 
 ![image](https://user-images.githubusercontent.com/49154622/236501961-84e2b3ae-8c1b-44d1-aaa9-1b14c7530236.png)
 
-- Check `I accept the agreement` and click Next
-
-![image](https://user-images.githubusercontent.com/49154622/236502012-bbb7916e-b9ee-4185-9720-ae6fb354becb.png)
-
-- Click Next
-
-![image](https://user-images.githubusercontent.com/49154622/236502042-b413630d-3413-4dca-a59a-cf5e5e016a2b.png)
-
 - Select install destination and click Next
 
 ![image](https://user-images.githubusercontent.com/49154622/236502088-65574950-384f-4a7b-af52-d10823ec1605.png)
-
-- Click Next
-
-![image](https://user-images.githubusercontent.com/49154622/236502117-84287ca5-e54d-4d54-b3c5-20471ab3f31c.png)
-
-- Click Next
-
-![image](https://user-images.githubusercontent.com/49154622/236502154-5ab37b11-df09-4d74-81ac-214184af0ce0.png)
 
 - Click Install
 
@@ -194,10 +154,6 @@ Open cmd (command prompt) and enter "magick -version". If you see the following 
 - Open `OpenJDK11U-jdk_x64_windows_hotspot_11.0.19_7` that you downloaded one
 
 ![image](https://user-images.githubusercontent.com/49154622/236673749-35fcc2fb-c5d9-4437-8b95-d99c905eda70.png)
-
-- Click Next
-
-![image](https://user-images.githubusercontent.com/49154622/236674515-f4439ea8-32d2-46d8-9ef3-6290d91eae91.png)
 
 - Select install destination and click Next
 
