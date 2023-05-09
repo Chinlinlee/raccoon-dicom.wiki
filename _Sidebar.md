@@ -6,7 +6,7 @@
 ## Base
 - **[🏠 Home](https://github.com/Chinlinlee/raccoon-dicom/wiki/Home)**
 - **[🔧 Installation](https://github.com/Chinlinlee/raccoon-dicom/wiki/Installation)**
-    - **[👨‍💻 Step by Step guideline of installing - Windows](https://github.com/Chinlinlee/raccoon-dicom/wiki/From-zero-to-deploy)**
+    - **[👨‍💻 Step by Step guideline to installing - Windows](https://github.com/Chinlinlee/raccoon-dicom/wiki/From-zero-to-deploy)**
 
 ## Developer
 - **[🧪 Test Workflow](https://github.com/Chinlinlee/raccoon-dicom/wiki/DICOM-Instance-Test-Info)**

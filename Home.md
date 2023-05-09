@@ -4,7 +4,7 @@ Raccoon-DICOM is a noSQL-based medical image archive designed for managing DICOM
 
 Please refer to the following resources to start using Raccoon-DICOM:
 - [Installation](https://github.com/Chinlinlee/raccoon-dicom/wiki/Installation): Installation, Deploy using Docker, and local deployment
-    - [Step by Step guideline of installing - Windows](https://github.com/Chinlinlee/raccoon-dicom/wiki/From-zero-to-deploy)
+    - [Step by Step guideline to installing - Windows](https://github.com/Chinlinlee/raccoon-dicom/wiki/From-zero-to-deploy)
 - [DICOM Instance Test Info](https://github.com/Chinlinlee/raccoon-dicom/wiki/DICOM-Instance-Test-Info): explain the test workflow of raccoon-dicom
 - Data schema: Raccoon-DICOM's schema design with Mongoose (🚧WIP)
 
