@@ -87,12 +87,20 @@ FHIRSERVER_BASE_URL="http://localhost:8088/fhir"
 
 </details>
 
+### Plugins Config
+- The `config.js` file is located at project `plugins` folder.
+- You can copy the `config.template.js` and modify it.
+- **You may just copy & rename without editing this config**
+
+#### For for `plugins/config.js` Properties Info
+👉 See [this documentation](https://github.com/Chinlinlee/raccoon-dicom/blob/main/plugins/README.md)
+
 ### DIMSE APP
 - Raccoon-DICOM use [DCM4CHE QRSCP Tool](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmqrscp/README.md) to provide DIMSE services
 - You can set `ENABLE_DIMSE=true` to enable DICOM DIMSE service
 - And you must pass `--raccoon {json-config-file}` in `DCM4CHE_QRSCP_COMMAND` environment
 - Example config file can found at `config/raccoon-dimse-app.example.json`
-- Please use absolute path in raccoon.dicomStoreRoot and raccoon.raccoonUploadScriptPath 
+- ⚠️**Please use absolute path** in `raccoon.dicomStoreRoot` and `raccoon.raccoonUploadScriptPath `
 
 ```json
 {
