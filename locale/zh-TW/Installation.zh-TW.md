@@ -6,10 +6,10 @@
 - [imagemagick](https://imagemagick.org/script/download.php)
 - MongoDB >= 4
 
-> **Note**
-> 您必須複製 opencv_java library 至 JDK's lib 資料夾
-> Windows，請複製 opencv_java.dll
-> Linux，請複製 libclib_jiio.so 以及 libopencv_java.so
+📢📢📢
+- 您必須複製 opencv_java 函式庫至 JDK 的 `lib` 資料夾 (Windows 為 `bin` 資料夾)
+- Windows，請複製 `opencv_java.dll`，您可以在 `models/DICOM/dcm4che/javaNode/dcm4chee/lib/windows-x86-64` 找到此檔案
+- Linux，請複製 `libclib_jiio.so` 以及 `libopencv_java.so`，您可以在 `models/DICOM/dcm4che/javaNode/dcm4chee/lib/linux-x86-64` 找到這兩個檔案
 
 ## 安裝 Node.js 套件
 - ⚠️ 請先進到 Raccoon-DICOM 專案目錄

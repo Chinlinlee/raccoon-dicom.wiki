@@ -6,6 +6,11 @@
 - [imagemagick](https://imagemagick.org/script/download.php)
 - MongoDB >= 4.4
 
+📢📢📢
+- You must copy opencv_java library into JDK's `lib` folder (on windows is `bin` folder)
+- On Windows, please copy `opencv_java.dll`, you can find this file at `models/DICOM/dcm4che/javaNode/dcm4chee/lib/windows-x86-64`
+- On Linux, please copy `libclib_jiio.so` and `libopencv_java.so`, you can find this file at `models/DICOM/dcm4che/javaNode/dcm4chee/lib/linux-x86-64`
+
 ## Install Node.js Packages
 - ⚠️ Please enter Raccoon-DICOM project folder first
 ```bash
