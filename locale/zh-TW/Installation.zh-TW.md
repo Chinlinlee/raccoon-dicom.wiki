@@ -92,6 +92,17 @@ FHIRSERVER_BASE_URL="http://localhost:8088/fhir"
 
 </details>
 
+### Plugins 設定
+- 您必須在 `plugins` 資料夾中創建以及設定 `config.js` 檔案
+- 您可以參考 `config.template.js` 進行修改
+- **如果您不需要使用 plugin，您可以直接複製 `config.template.js`並命名為 `config.js` 即可**
+
+#### `plugins/config.js` 屬性資訊
+👉 請參閱[此文件](https://github.com/Chinlinlee/raccoon-dicom/blob/main/plugins/README.md)
+
+#### For for `plugins/config.js` Properties Info
+👉 See [this documentation](https://github.com/Chinlinlee/raccoon-dicom/blob/main/plugins/README.md)
+
 ### DIMSE APP
 - Raccoon-DICOM 使用 [DCM4CHE QRSCP Tool](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmqrscp/README.md) 以提供 DIMSE 服務
 - 您可以設定 `ENABLE_DIMSE=true` 以啟動 DICOM DIMSE 服務
