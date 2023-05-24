@@ -202,7 +202,7 @@ curl --location --request POST "http://localhost:8081/dicom-web/studies" ^
 
 ### 獲取影像資訊 (QIDO-RS)
 - 開啟瀏覽器 or Postman
-- 造訪 http://localhost:8082/dicom-web/studies 以取得 DICOM Json
+- 造訪 http://localhost:8081/dicom-web/studies 以取得 DICOM Json
 
 
 ### 調閱影像-Frame (WADO-RS)
@@ -211,6 +211,6 @@ curl --location --request POST "http://localhost:8081/dicom-web/studies" ^
 
 ![image](https://user-images.githubusercontent.com/49154622/236471229-5ea2fad0-3781-4075-a755-66712d9ef44f.png)
 
-- 您也可以測試 imagemagick 是否正常：造訪 http://localhost:8082/dicom-web/studies/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560373543/series/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560606509.3/instances/1.3.6.1.4.1.5962.99.1.3002151337.1017604488.1540600476073.6.0/frames/1/rendered?iccprofile=rommrgb 確認顏色是否變更
+- 您也可以測試 imagemagick 是否正常：造訪 http://localhost:8081/dicom-web/studies/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560373543/series/1.3.46.670589.45.1.1.4993912214784.1.5436.1538560606509.3/instances/1.3.6.1.4.1.5962.99.1.3002151337.1017604488.1540600476073.6.0/frames/1/rendered?iccprofile=rommrgb 確認顏色是否變更
 
 ![image](https://user-images.githubusercontent.com/49154622/236471143-9af313c4-e6ca-42c8-a5e7-6a5de66e2005.png)
