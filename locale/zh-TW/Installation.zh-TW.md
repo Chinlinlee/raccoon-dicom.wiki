@@ -85,6 +85,7 @@ FHIRSERVER_BASE_URL="http://localhost:8088/fhir"
 | DICOM_STORE_ROOTPATH | string | 存放 DICOM 檔案的根目錄
 | DICOMWEB_HOST | string | DICOM Web 伺服器的主機名稱。用於組合 00081190 (Retrieve URL)。<br/><br/>您可以在字串中使用 {host}，它將替換為 request.headers.host
 | DICOMWEB_PORT | number | DICOM Web 伺服器運行的埠(port)號。用於組合 00081190 (Retrieve URL)<br/><br/> e.g. 8088，將會產生 http://example.com:8088/dicom-web/studies
+| DICOMWEB_AE | string | 設定要回傳的 Retrieve AE Title (0008,0054)，若 DIMSE 服務為開啟狀態，將優先使用 DIMSE 的 AE Title
 | #DIMSE | |
 | ENABLE_DIMSE | boolean | 是否啟用 DICOM DIMSE 服務
 | DCM4CHE_QRSCP_COMMAND | string | 啟動 DCM4CHE QRSCP 服務的命令。請參閱[dcm4che-tool-dcmqrscp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmqrscp/README.md)的用法，並且您必須傳遞 `--raccoon {json-config-file}`，以讓 DCM4CHE QRSCP 與 raccoon 溝通。<br/><br/>racoon 的 DIMSE 設定請參閱 <a href="#dimse-app">DIMSE APP</a>。<br/><br/>您可以在字串中使用 {project}，它將替換為 __dirname。

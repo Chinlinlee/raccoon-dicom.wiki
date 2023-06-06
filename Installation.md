@@ -85,6 +85,7 @@ FHIRSERVER_BASE_URL="http://localhost:8088/fhir"
 | DICOM_STORE_ROOTPATH | string | The root directory where DICOM files will be stored.
 | DICOMWEB_HOST | string | The hostname of the DICOM Web server. Which use to combine 00081190 (Retrieve URL).<br/><br/>You can use {host} in string that will replace to `request.headers.host`
 | DICOMWEB_PORT | number | The port number on which the DICOM Web server will run. Which use to combine 00081190 (Retrieve URL)<br/><br/>e.g. 8088, will be http://example.com:8088/dicom-web/studies
+| DICOMWEB_AE | string | Set returned Retrieve AE Title (0008,0054) in QIDO-RS. If the DIMSE service is enabled, the AE Title use from DIMSE.
 | #DIMSE | |
 | ENABLE_DIMSE | boolean | A flag indicating whether or not the DICOM DIMSE service should be enabled.
 | DCM4CHE_QRSCP_COMMAND | string | The command to start the DCM4CHE QRSCP service. Please see the usage from[dcm4che-tool-dcmqrscp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmqrscp/README.md), and you must pass `--raccoon {json-config-file}` to allow DCM4CHE QRSCP communicate with raccoon.<br/><br/>DIMSE config of racoon please see <a href="#dimse-app">DIMSE APP</a>.<br/><br/>You can use {project} in string that will replace to __dirname
