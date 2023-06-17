@@ -55,7 +55,7 @@ DCM4CHE_QRSCP_COMMAND=`[
     "--filepath",
     "DICOM/{0020000D,hash}/{0020000E,hash}/{00080018,hash}.dcm",
     "--raccoon",
-    "{project}/config/raccoon-dimse-app.example.json"
+    "{project}/config/raccoon-dimse-app.json"
 ]`
 
 # FHIR
@@ -105,47 +105,7 @@ FHIRSERVER_BASE_URL="http://localhost:8088/fhir"
 - Raccoon-DICOM use [DCM4CHE QRSCP Tool](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmqrscp/README.md) to provide DIMSE services
 - You can set `ENABLE_DIMSE=true` to enable DICOM DIMSE service
 - And you must pass `--raccoon {json-config-file}` in `DCM4CHE_QRSCP_COMMAND` environment
-- Example config file can found at `config/raccoon-dimse-app.example.json`
-- ⚠️**Please use absolute path** in `raccoon.dicomStoreRoot` and `raccoon.raccoonUploadScriptPath `
-
-```json
-{
-  "mongodb": {
-    "hosts": ["127.0.0.1"],
-    "ports": [27017],
-    "username": "root",
-    "password": "root",
-    "authSource": "admin",
-    "database": "raccoon-dicom",
-    "debug": false
-  },
-  "raccoon": {
-    "dicomStoreRoot": "./",
-    "raccoonUploadScriptPath": "local/dicom-uploader-stow.js",
-    "mode": "STOW",
-    "stowUrl": "http://127.0.0.1:8081/dicom-web/studies"
-  }
-}
-```
-
-<details>
-    <summary><h3>Config Properties Info</h3></summary>
-
-| Field Name | Type of Value | Description |
-| --- | --- | --- |
-| mongodb.hosts | array of strings | A list of hostnames or IP addresses where the MongoDB server is running. |
-| mongodb.ports | array of numbers | A list of port numbers corresponding to the MongoDB servers specified in mongodb.hosts. |
-| mongodb.username | string | The username to use when connecting to the MongoDB server. |
-| mongodb.password | string | The password to use when connecting to the MongoDB server. |
-| mongodb.authSource | string | The name of the MongoDB database to authenticate against. |
-| mongodb.database | string | The name of the MongoDB database. |
-| mongodb.debug | boolean | A flag indicating whether or not debug mode is enabled for MongoDB. Which setting logger level of mongodb |
-| raccoon.dicomStoreRoot | string | The root directory of Raccoon-DICOM that use in C-MOVE <br/><br/>⚠️Please use absolute path|
-| raccoon.raccoonUploadScriptPath | string | The path to the DICOM uploader script (i.e. local/dicom-uploader-stow.js or local/dicom-uploader.js) of the Raccoon-DICOM. <br/><br/>⚠️Please use absolute path|
-| raccoon.mode | string | The mode of operation of upload script ("STOW" or "LOCAL") |
-| raccoon.stowUrl | string | The URL for the STOW endpoint of the Raccoon-DICOM. |
-
-</details>
+- Raccoon-dicom will automatically generate `raccoon-dimse-app.json` config for DIMSE service
 
 ## Deploy
 ### Local

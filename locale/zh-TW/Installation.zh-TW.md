@@ -55,7 +55,7 @@ DCM4CHE_QRSCP_COMMAND=`[
     "--filepath",
     "DICOM/{0020000D,hash}/{0020000E,hash}/{00080018,hash}.dcm",
     "--raccoon",
-    "{project}/config/raccoon-dimse-app.example.json"
+    "{project}/config/raccoon-dimse-app.json"
 ]`
 
 # FHIR
@@ -108,47 +108,7 @@ FHIRSERVER_BASE_URL="http://localhost:8088/fhir"
 - Raccoon-DICOM 使用 [DCM4CHE QRSCP Tool](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmqrscp/README.md) 以提供 DIMSE 服務
 - 您可以設定 `ENABLE_DIMSE=true` 以啟動 DICOM DIMSE 服務
 - 您必須在 `DCM4CHE_QRSCP_COMMAND` 環境變數傳遞 `--raccoon {json-config-file}` 指令
-- 範例檔可參閱 `config/raccoon-dimse-app.example.json`
-- raccoon.dicomStoreRoot 以及 raccoon.raccoonUploadScriptPath 請務必使用絕對路徑
-
-```json
-{
-  "mongodb": {
-    "hosts": ["127.0.0.1"],
-    "ports": [27017],
-    "username": "root",
-    "password": "root",
-    "authSource": "admin",
-    "database": "raccoon-dicom",
-    "debug": false
-  },
-  "raccoon": {
-    "dicomStoreRoot": "./",
-    "raccoonUploadScriptPath": "local/dicom-uploader-stow.js",
-    "mode": "STOW",
-    "stowUrl": "http://127.0.0.1:8081/dicom-web/studies"
-  }
-}
-```
-
-<details>
-    <summary><h3>Config properties</h3></summary>
-
-| Field Name | Type of Value | Description |
-| --- | --- | --- |
-| mongodb.hosts | array of strings | MongoDB 伺服器運行的主機名稱或 IP 位址列表 |
-| mongodb.ports | array of numbers | 對應於 mongodb.hosts 中 MongoDB 伺服器的埠號列表 |
-| mongodb.username | string | 連接 MongoDB 伺服器時使用的使用者名稱 |
-| mongodb.password | string | 連接 MongoDB 伺服器時使用的密碼 |
-| mongodb.authSource | string | 用於驗證的 MongoDB 資料庫名稱 |
-| mongodb.database | string | MongoDB 資料庫的名稱 |
-| mongodb.debug | boolean | MongoDB 是否為 Debug 模式，用於設定 logger level |
-| raccoon.dicomStoreRoot | string | Raccoon-DICOM 的根目錄，用於 C-MOVE。 <br/><br/>⚠️請使用絕對路徑|
-| raccoon.raccoonUploadScriptPath | string | Raccoon-DICOM 的 DICOM 上傳腳本的路徑（即 local/dicom-uploader-stow.js 或 local/dicom-uploader.js）。 <br/><br/>⚠️請使用絕對路徑|
-| raccoon.mode | string | 上傳腳本的操作模式（"STOW" 或 "LOCAL"） |
-| raccoon.stowUrl | string | Raccoon-DICOM 的 STOW 端點的 URL |
-
-</details>
+- Raccoon-dicom 將會為 DIMSE 服務自動產生 `raccoon-dicmse-app.json` 設定檔
 
 ## 部屬
 ### Local
