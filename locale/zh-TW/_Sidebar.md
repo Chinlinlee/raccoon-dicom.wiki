@@ -11,3 +11,6 @@
 
 ## 開發人員
 - **[🧪 測試流程](https://github.com/Chinlinlee/raccoon-dicom/wiki/DICOM-Instance-Test-Info)**
+
+## 插件 (plugin)
+- **[DCMTK DIMSE](https://github.com/Chinlinlee/raccoon-dicom/wiki/dcmtk-dimse.zh-TW)**
