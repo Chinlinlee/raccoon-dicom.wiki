@@ -44,19 +44,54 @@ DICOMWEB_API="dicom-web"
 
 # DICOM DIMSE
 ENABLE_DIMSE=false
-DCM4CHE_QRSCP_COMMAND=`[
-    "-b",
-    "DCMQRSCP:11112",
-    "--dicomdir",
-    "{project}/config/DICOMDIR",
-    "--ae-config",
-    "{project}/config/ae.properties",
-    "--all-storage",
-    "--filepath",
-    "DICOM/{0020000D,hash}/{0020000E,hash}/{00080018,hash}.dcm",
-    "--raccoon",
-    "{project}/config/raccoon-dimse-app.json"
-]`
+DIMSE_AE_TITLE="RACCOONQRSCP" # default: RACCOONQRSCP
+DIMSE_HOSTNAME="0.0.0.0" # default: 127.0.0.1
+DIMSE_PORT=11112 # default: 11112
+DIMSE_MAX_PDULEN_RCV=16378
+DIMSE_MAX_PDULEN_SND=16378
+DIMSE_NOT_ASYNC=false
+DIMSE_MAX_OPS_INVOKED=0
+DIMSE_MAX_OPS_PERFORMED=0
+DIMSE_NOT_PACK_PDV=false
+DIMSE_CONNECT_TIMEOUT=0
+DIMSE_REQUEST_TIMEOUT=0
+DIMSE_ACCEPT_TIMEOUT=0
+DIMSE_RELEASE_TIMEOUT=0
+DIMSE_SEND_TIMEOUT=0
+DIMSE_STORE_TIMEOUT=0
+DIMSE_RESPONSE_TIMEOUT=0
+DIMSE_RETRIEVE_TIMEOUT=0
+DIMSE_RETRIEVE_TIMEOUT_TOTAL=0
+DIMSE_IDLE_TIMEOUT=0
+DIMSE_SOCLOSE_DELAY=50
+DIMSE_SOSND_BUFFER=0
+DIMSE_SORCV_BUFFER=0
+DIMSE_TCP_DELAY=false
+
+# DIMSE TLS
+DIMSE_TLS=false
+DIMSE_TLS_NULL=false
+DIMSE_TLS_3DES=false
+DIMSE_TLS_AES=false
+DIMSE_TLS_CIPHER=""
+
+DIMSE_TLS13=false
+DIMSE_TLS12=false
+DIMSE_TLS11=false
+DIMSE_TLS1=false
+DIMSE_SSL3=false
+DIMSE_SSL2HELLO=false
+DIMSE_TLS_PROTOCOL=""
+DIMSE_TLS_EIA_HTTPS=false
+DIMSE_TLS_EIA_LDAPS=false
+DIMSE_TLS_NOAUTH=false
+DIMSE_KEY_STORE="./config/certs/key.p12"
+DIMSE_KEY_STORE_TYPE="PKCS12"
+DIMSE_KEY_STORE_PASS="secret"
+DIMSE_KEY_PASS="secret"
+DIMSE_TRUST_STORE="./config/certs/cacerts.p12"
+DIMSE_TRUST_STORE_TYPE="PKCS12"
+DIMSE_TRUST_STORE_PASS="secret"
 
 # FHIR
 SYCN_TO_FHIR_SERVER=false
@@ -88,7 +123,51 @@ FHIRSERVER_BASE_URL="http://localhost:8088/fhir"
 | DICOMWEB_AE | string | 設定要回傳的 Retrieve AE Title (0008,0054)，若 DIMSE 服務為開啟狀態，將優先使用 DIMSE 的 AE Title
 | #DIMSE | |
 | ENABLE_DIMSE | boolean | 是否啟用 DICOM DIMSE 服務
-| DCM4CHE_QRSCP_COMMAND | string | 啟動 DCM4CHE QRSCP 服務的命令。請參閱[dcm4che-tool-dcmqrscp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmqrscp/README.md)的用法，並且您必須傳遞 `--raccoon {json-config-file}`，以讓 DCM4CHE QRSCP 與 raccoon 溝通。<br/><br/>racoon 的 DIMSE 設定請參閱 <a href="#dimse-app">DIMSE APP</a>。<br/><br/>您可以在字串中使用 {project}，它將替換為 __dirname。
+| DIMSE_AE_TITLE             | string        | DICOM DIMSE 的 Application Entity title (AETitle).              |
+| DIMSE_HOSTNAME             | string        | DICOM DIMSE 的 Hostname             |
+| DIMSE_PORT                 | number       |  DICOM DIMSE 的 port 號   |
+| DIMSE_MAX_PDULEN_RCV       | number       |  specifies maximal length of received P-DATA TF PDUs communicated during association establishment. 0 indicates that no maximum length is specified. 16378 by default            |
+| DIMSE_MAX_PDULEN_SND       | number       | specifies maximal length of sent P-DATA-TF PDUs by this AE. The actual maximum length of sent P-DATA-TF PDUs is also limited by the maximal length of received P-DATA-TF PDUs of the peer AE communicated during association establishment. 16378 by default              |
+| DIMSE_NOT_ASYNC            | boolean       | do not use asynchronous mode; equivalent to --max-ops-invoked=1 and --max-ops-performed=1         |
+| DIMSE_MAX_OPS_INVOKED      | number       | maximum number of operations this AE may invoke asynchronously, unlimited by default            |
+| DIMSE_MAX_OPS_PERFORMED    | number       | maximum number of operations this AE may perform asynchronously, unlimited by default          |
+| DIMSE_NOT_PACK_PDV         | boolean       | send only one PDV in one P-Data-TF PDU; pack command and data PDV in one P-DATA-TF PDU by default                         |
+| DIMSE_CONNECT_TIMEOUT      | number       |  timeout in ms for TCP connect, no timeout by default |
+| DIMSE_REQUEST_TIMEOUT      | number       | timeout in ms for receiving A-ASSOCIATE-RQ, no timeout by default          |
+| DIMSE_ACCEPT_TIMEOUT       | number       | timeout in ms for receiving A-ASSOCIATE-AC, no timeout by default    |
+| DIMSE_RELEASE_TIMEOUT      | number       | timeout in ms for receiving A-RELEASE-RP, no timeout by default       |
+| DIMSE_SEND_TIMEOUT         | number       |  timeout in ms for sending other DIMSE RQs than C-STORE RQs, no timeout by default |
+| DIMSE_STORE_TIMEOUT        | number       | timeout in ms for sending C-STOREsRQ, no timeout by default |
+| DIMSE_RESPONSE_TIMEOUT     | number       | timeout in ms for receiving other outstanding DIMSE RSPs than C-MOVE or C-GET RSPs, no timeout by default |
+| DIMSE_RETRIEVE_TIMEOUT     | number       | Timeout for retrieving DIMSE objects.        |
+| DIMSE_RETRIEVE_TIMEOUT_TOTAL | number     | Total timeout for retrieving DIMSE objects.  |
+| DIMSE_IDLE_TIMEOUT         | number       |  timeout in ms for aborting idle Associations, no timeout by default |
+| DIMSE_SOCLOSE_DELAY        | number       | delay in ms after sending A-ASSOCATE-RJ, A-RELEASE-RQ or A-ABORT before the socket is closed; 50ms by default |
+| DIMSE_SOSND_BUFFER         | number       |  set SO_SNDBUF socket option to specified value |
+| DIMSE_SORCV_BUFFER         | number       |  set SO_RCVBUF socket option to specified value |
+| DIMSE_TCP_DELAY            | boolean       | set TCP_NODELAY socket option to false, true by default |
+| DIMSE_TLS                  | boolean       | enable TLS connection without encryption or with AES or 3DES encryption; equivalent to --tls-cipher SSL_RSA_WITH_NULL_SHA --tls-cipher TLS_RSA_WITH_AES_128_CBC_SHA --tls-cipher SSL_RSA_WITH_3DES_EDE_CBC_SHA |
+| DIMSE_TLS_NULL             | boolean       | enable TLS connection without encryption; equivalent to --tls-cipher SSL_RSA_WITH_NULL_SHA |
+| DIMSE_TLS_3DES             | boolean       | enable TLS connection with 3DES encryption; equivalent to --tls-cipher SSL_RSA_WITH_3DES_EDE_CBC_SHA |
+| DIMSE_TLS_AES              | boolean       | enable TLS connection with AES or 3DES encryption; equivalent to --tls-cipher TLS_RSA_WITH_AES_128_CBC_SHA --tls-cipher SSL_RSA_WITH_3DES_EDE_CBC_SHA |
+| DIMSE_TLS_CIPHER           | string        | enable TLS connection with specified Cipher Suite. Multiple Cipher Suites may be enabled by multiple --tls-cipher options |
+| DIMSE_TLS13                | boolean       | enable only TLS/SSL protocol TLSv1.3; equivalent to --tls-protocol TLSv1.3 |
+| DIMSE_TLS12                | boolean       | enable only TLS/SSL protocol TLSv1.2; equivalent to --tls-protocol TLSv1.2 |
+| DIMSE_TLS11                | boolean       | enable only TLS/SSL protocol TLSv1.1; equivalent to --tls-protocol TLSv1.1 |
+| DIMSE_TLS1                 | boolean       | enable only TLS/SSL protocol TLSv1; equivalent to --tls-protocol TLSv1 |
+| DIMSE_SSL3                 | boolean       | enable only TLS/SSL protocol SSLv3; equivalent to --tls-protocol SSLv3 |
+| DIMSE_SSL2HELLO            | boolean       | send/accept SSLv3/TLS ClientHellos encapsulated in a SSLv2 ClientHello packet; equivalent to --tls-protocol SSLv2Hello --tls-protocol SSLv3 --tls-protocol TLSv1 --tls-protocol TLSv1.1 --tls-protocol TLSv1.2 |
+| DIMSE_TLS_PROTOCOL         | string        | TLS/SSL protocol to use. Multiple TLS/SSL protocols may be enabled by multiple --tls-protocol options. Supported values by Java 11: TLSv1, TLSv1.1, TLSv1.2, TLSv1.3, SSLv3, SSLv2Hello. By default, only TLSv1.2 is enabled. |
+| DIMSE_TLS_EIA_HTTPS        | boolean       | enable server endpoint identification according RFC 2818: HTTP Over TLS |
+| DIMSE_TLS_EIA_LDAPS        | boolean       | enable server endpoint identification according RFC 2830: LDAP Extension for TLS |
+| DIMSE_TLS_NOAUTH           | boolean       | disable client authentication for TLS |
+| DIMSE_KEY_STORE            | string        | file path or URL of key store containing the private key, resource:key.p12 by default |
+| DIMSE_KEY_STORE_TYPE       | string        | type of key store containing the private key, PKCS12 by default |
+| DIMSE_KEY_STORE_PASS       | string        | password for key store containing the private key, 'secret' by default |
+| DIMSE_KEY_PASS             | string        | password for accessing the key in the key store, key store password by default |
+| DIMSE_TRUST_STORE          | string        | file path of key store containing trusted certificates, resource:cacerts.p12 by default |
+| DIMSE_TRUST_STORE_TYPE     | string        | type of key store with trusted certificates, PKCS12 by default |
+| DIMSE_TRUST_STORE_PASS     | string        | password for key store with trusted certificates, 'secret' by default |
 
 
 </details>
@@ -107,8 +186,8 @@ FHIRSERVER_BASE_URL="http://localhost:8088/fhir"
 ### DIMSE APP
 - Raccoon-DICOM 使用 [DCM4CHE QRSCP Tool](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmqrscp/README.md) 以提供 DIMSE 服務
 - 您可以設定 `ENABLE_DIMSE=true` 以啟動 DICOM DIMSE 服務
-- 您必須在 `DCM4CHE_QRSCP_COMMAND` 環境變數傳遞 `--raccoon {json-config-file}` 指令
-- Raccoon-dicom 將會為 DIMSE 服務自動產生 `raccoon-dicmse-app.json` 設定檔
+- Raccoon-dicom 將會為 DIMSE 服務自動產生 `logback.xml` 設定檔以進行日誌記錄的動作
+- Raccoon-dicom 的 DIMSE 服務設定除了 `DIMSE_AE_TITLE`、`DIMSE_HOSTNAME` 和 `DIMSE_PORT` 之外，其餘大多與 DCM4CHE 相同，若有需要請參考 [dcm4che-tool-dcmqrscp / README.md](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmqrscp/README.md)
 
 ## 部屬
 ### Local
