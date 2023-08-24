@@ -161,11 +161,11 @@ FHIRSERVER_BASE_URL="http://localhost:8088/fhir"
 | DIMSE_TLS_EIA_HTTPS        | boolean       | enable server endpoint identification according RFC 2818: HTTP Over TLS |
 | DIMSE_TLS_EIA_LDAPS        | boolean       | enable server endpoint identification according RFC 2830: LDAP Extension for TLS |
 | DIMSE_TLS_NOAUTH           | boolean       | disable client authentication for TLS |
-| DIMSE_KEY_STORE            | string        | file path or URL of key store containing the private key, resource:key.p12 by default |
+| DIMSE_KEY_STORE            | string        | file path or URL of key store containing the private key, `config/certs/key.p12` by default |
 | DIMSE_KEY_STORE_TYPE       | string        | type of key store containing the private key, PKCS12 by default |
 | DIMSE_KEY_STORE_PASS       | string        | password for key store containing the private key, 'secret' by default |
 | DIMSE_KEY_PASS             | string        | password for accessing the key in the key store, key store password by default |
-| DIMSE_TRUST_STORE          | string        | file path of key store containing trusted certificates, resource:cacerts.p12 by default |
+| DIMSE_TRUST_STORE          | string        | file path of key store containing trusted certificates, `config/certs/cacerts.p12` by default |
 | DIMSE_TRUST_STORE_TYPE     | string        | type of key store with trusted certificates, PKCS12 by default |
 | DIMSE_TRUST_STORE_PASS     | string        | password for key store with trusted certificates, 'secret' by default |
 
